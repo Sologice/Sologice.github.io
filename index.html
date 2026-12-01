@@ -3,216 +3,532 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>
-    Hans Peter Widiadi • Game Developer and Graphic Designer
-  </title>
+  <title>Hans Peter Widiadi • Game Developer and Graphic Designer</title>
   <meta name="description" content="Hans Peter Widiadi - Unity Game Programmer & and Graphic Designer. Selected Game Projects and Oraganization Experiences.">
   <meta name="keywords" content="Hans Peter Widiadi, Sologice, Logice, Logice50">
   <meta name="author" content="Hans Peter Widiadi">
 
-  <link rel="icon" type="image/png" sizes="64x64"  href="icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/png" sizes="64x64"  href="Assets/Icons/icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/Icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/Icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/Icons/apple-touch-icon.png">
+  <link rel="manifest" href="Assets/Icons/site.webmanifest">
 
-  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="Fonts/Libron.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap">
   <link rel="stylesheet" href="style.css">
+
   <script>
     document.documentElement.classList.add('js');
   </script>
 </head>
+
 <body>
-  <!-- Navigation -->
+  <a class="skip-link" href="#main">SKIP TO MAIN</a>
+
+  <!-- ============================================================
+       FIXED NAVIGATION BAR
+       ============================================================ -->
   <header class="site-header">
-    <div class="container nav-container">
-      <a href="#top" class="brand">Hans Peter Widiadi</a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="site-nav" id="site-nav">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="College%20CV%202.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
-    </div>
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a class="nav-name" href="#home">Hans</a>
+      <ul class="nav-links">
+        <span class="nav-live" aria-hidden="true"></span>
+        <li><a class="nav-link" href="#home" data-nav="home">Home</a></li>
+        <li><a class="nav-link" href="#work" data-nav="work">Work</a></li>
+        <li><a class="nav-link" href="#experience" data-nav="experience">Experience</a></li>
+        <li><a class="nav-link" href="#contact" data-nav="contact">Contact</a></li>
+        <!-- <a href="docs/Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a> -->
+      </ul>
+    </nav>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero container">
-      <div class="hero-content reveal">
-        <p class="eyebrow">Surabaya, Indonesia • Game Technology @ PENS</p>
-        <h1>Game Programmer &amp; Graphic Designer crafting interactive systems and visual media.</h1>
-        <p class="hero-subtitle">
-          Undergraduate Game Technology student at Politeknik Elektronika Negeri Surabaya (PENS), specializing in Unity (C#) gameplay architecture, hardware-integrated controllers, and multimedia design.
+  <main id="main">
+    <!-- ============================================================
+         ABOUT SECTION
+         ============================================================ -->
+    <section class="about-grid container" id="home">
+      <div class="about-content reveal">
+        <h1 class="about-head reveal">Hans Peter Widiadi</h1>
+        <p class="about-text reveal">
+          I'm an Undergraduate Game Technology student at Politeknik Elektronika Negeri Surabaya (PENS).
+          I specialize in Unity (C#) game mechanics programming, graphic design, and multimedia operations.
+          I'm open to internships and work oppurtunities regarding game programming or graphic design.
         </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Selected Works</a>
-          <a href="College%20CV%202.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Resume</a>
-          <a href="https://github.com/Sologice" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (@Sologice)</a>
-          <a href="https://linkedin.com/in/hans-peter-widiadi/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+        <div class="about-actions reveal">
+          <a class="about-btn btn" href="#projects">View Selected Work</a>
+          <a class="about-btn btn" href="Assets/Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
         </div>
       </div>
-      <div class="hero-media reveal">
-        <!-- Replace with your own portrait in assets/ -->
+      <div class="about-media reveal">
         <div class="portrait-frame">
-          <img src="assets/profile.png" alt="Hans Peter Widiadi" onerror="this.style.display='none'; this.parentElement.classList.add('placeholder-fallback');">
-          <div class="portrait-placeholder">HPW</div>
+          <div class="portrait-circle">
+            <img src="Assets/Profile.png" alt="Hans Peter Widiadi" onerror="this.style.display='none'; this.parentElement.classList.add('placeholder-fallback');">
+            <div class="portrait-placeholder">HPW</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects & Game Jams -->
-    <section id="projects" class="section container">
+    <!-- ============================================================
+         SKILLS SECTION
+         ============================================================ -->
+    <section class="section container" id="skills">
       <div class="section-header reveal">
-        <span class="section-index">01</span>
-        <h2>Projects &amp; Game Jams</h2>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="unity">Unity / C#</button>
-          <button class="filter-btn" data-filter="hardware">Hardware / IoT</button>
-          <button class="filter-btn" data-filter="3d">3D &amp; UI Art</button>
+        <h2>Technical & Creative Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card reveal">
+          <h3 class="skill-title">Game Development</h3>
+          <ul class="skill-list">
+            <li>Unity Engine (C#)</li>
+            <li>Steamworks Pipeline</li>
+            <li>ADXL345 Accelerometer</li>
+            <li>NodeMCU ESP32</li>
+            <li>Arduino Uno</li>
+            <li>FishNet</li>
+            <li>mySQL</li>
+            <li>C++</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3 class="skill-title">Graphic Design</h3>
+          <ul class="skill-list">
+            <li>Adobe Photoshop</li>
+            <li>Adobe Illustrator</li>
+            <li>Affinity</li>
+            <li>Blender</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3 class="skill-title">Video Editing</h3>
+          <ul class="skill-list">
+            <li>Adobe Premiere Pro</li>
+            <li>DaVinci Resolve</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <h3 class="skill-title">Live Presentation</h3>
+          <ul class="skill-list">
+            <li>ProPresenter</li>
+            <li>FreeShow</li>
+          </ul>
+        </article>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS SECTION
+         ============================================================ -->
+    <section class="section container" id="work">
+      <div class="section-header reveal">
+        <h2>Game Projects & Game Jams</h2>
+      </div>
+
+      <div class="project-filter">
+        <div class="filter-tags" role="tablist" aria-label="Filter Projects">
+          <button class="filter-tag active" data-filter="all">All</button>
+          <button class="filter-tag" data-filter="unity">Unity / C#</button>
+          <button class="filter-tag" data-filter="micro">Microcontroller / IoT</button>
+          <button class="filter-tag" data-filter="network">Multiplayer</button>
+          <button class="filter-tag" data-filter="windows">Windows</button>
+          <button class="filter-tag" data-filter="android">Android</button>
+          <button class="filter-tag" data-filter="webgl">WebGL</button>
+          <button class="filter-tag" data-filter="2d">2D Graphic</button>
+          <button class="filter-tag" data-filter="3d">3D Asset</button>
+        </div>
+
+        <div class="filter-names" role="tablist" aria-label="Select Project">
+          <button class="filter-name" data-index="0" aria-current="true">Altalis</button>
+          <button class="filter-name" data-index="1">Algorithm Fixing</button>
+          <button class="filter-name" data-index="3">2 Present Th3 Past</button>
+          <button class="filter-name" data-index="2">Fiz Catcher</button>
+          <button class="filter-name" data-index="4">Sea Fighter</button>
+          <button class="filter-name" data-index="5">Carrot Rain</button>
+          <button class="filter-name" data-index="6">Ultimate Pong</button>
+          <a class="filter-name more-link" href="https://sologice.itch.io/" rel="noopener" target="_blank" title="Go To Itch.io Page">More on itch.io &rarr;</a>
+        </div>
+
+        <div class="slide-control">
+          <span class="slide-counter" id="slide-counter" aria-live="polite">1 of 6</span>
+          <div class="arrows">
+            <button id="prev" aria-label="previous project">&larr;</button>
+            <button id="next" aria-label="next project">&rarr;</button>
+          </div>
         </div>
       </div>
 
-      <div class="projects-grid">
+      <div class="project-grid container">
         <!-- Project 1: Altalis -->
-        <article class="project-card reveal" data-tags="unity">
-          <div class="project-thumb">
-            <img src="assets/work-altalis-01.png" alt="Altalis Steam Demo" loading="lazy">
-            <span class="project-date">Aug 2025</span>
+        <article class="project-card reveal" data-slide="0" data-tags="unity 2d">
+          <div class="project-media">
+            <div class="media-bar" aria-label="Altalis Media Gallery">
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 1.png" aria-current="true" aria-label="Altalis Screenshot 1">
+                <img src="Assets/Altalis/Altalis 1.png" alt="Altalis Screenshot 1" loading="lazy">
+              </button>
+              <button class="video-btn" data-src="Assets/Altalis/Altalis 0.png" aria-label="Altalis Trailer">
+                <video src="Assets/Altalis/Altalis.mp4" muted loop playsinline preload="metadata"></video>
+              </button>
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 2.png" aria-label="Altalis Screenshot 2">
+                <img src="Assets/Altalis/Altalis 2.png" alt="Altalis Screenshot 2" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 3.png" aria-label="Altalis Screenshot 3">
+                <img src="Assets/Altalis/Altalis 3.png" alt="Altalis Screenshot 3" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 4.png" aria-label="Altalis Screenshot 4">
+                <img src="Assets/Altalis/Altalis 4.png" alt="Altalis Screenshot 4" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 5.png" aria-label="Altalis Screenshot 5">
+                <img src="Assets/Altalis/Altalis 5.png" alt="Altalis Screenshot 5" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 6.png" aria-label="Altalis Screenshot 6">
+                <img src="Assets/Altalis/Altalis 6.png" alt="Altalis Screenshot 6" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 7.png" aria-label="Altalis Screenshot 7">
+                <img src="Assets/Altalis/Altalis 7.png" alt="Altalis Screenshot 7" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 8.png" aria-label="Altalis Screenshot 8">
+                <img src="Assets/Altalis/Altalis 8.png" alt="Altalis Screenshot 8" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Altalis/Altalis 9.png" aria-label="Altalis Screenshot 9">
+                <img src="Assets/Altalis/Altalis 9.png" alt="Altalis Screenshot 9" loading="lazy">
+              </button>
+            </div>
+            <div class="info-bar">
+              <div class="info-stat">
+                <span class="stat-label">Studio / Event</span>
+                <span class="stat-value">Fiz Studio (Steam Demo)</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Game Genre</span>
+                <span class="stat-value">2D Metroidvania Puzzle</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Development Time</span>
+                <span class="stat-value">August 2025 - Present</span>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <div class="project-meta">College Game Project (Steam Demo)</div>
-            <h3>Altalis</h3>
-            <p class="project-role">Game Programmer &amp; Marketing</p>
+            <h3 class="project-role">Altalis</h3>
+            <p class="project-role">Lead Game Programmer & Marketing</p>
             <ul class="project-bullets">
-              <li>Programmed 2D Metroidvania mechanics, user interfaces, and responsive player controls.</li>
-              <li>Implemented Input Systems supporting multiple device integrations and Steamworks SDK.</li>
-              <li>Polished player movement feel and edited promotional videos and event graphics.</li>
+              <li>Programmed 2D Metroidvania Puzzle Mechanics, User Interfaces, and Player Controls.</li>
+              <li>Engineered Player Skill Selection System and Non-Player Character Interaction System.</li>
+              <li>Engineered Rebindable Global Input System for Multi-Platform Game Controller Support.</li>
+              <li>Designed Business Card Graphics and Edited Trailer Videos for Game Promotional Material.</li>
+              <li>Configured Game Build and Managed Steamworks Pipeline for Steam Public Demo Deployment.</li>
             </ul>
-            <div class="tag-list">
-              <span>Unity Engine</span>
-              <span>C#</span>
-              <span>Steamworks SDK</span>
+            <div class="skill-list">
+              <span>Unity Engine / C#</span>
+              <span>2D Windows</span>
+              <span>Steamworks Pipeline</span>
+              <span>Adobe Premiere Pro</span>
+              <span>Adobe Illustrator</span>
             </div>
+            <a class="btn primary" href="https://store.steampowered.com/app/4373270/Altalis/" rel="noopener" target="_blank">Play on Steam &rarr;</a>
           </div>
         </article>
 
-        <!-- Project 2: Flame Fighter -->
-        <article class="project-card reveal" data-tags="unity hardware">
-          <div class="project-thumb">
-            <img src="assets/work-flame-01.png" alt="Flame Fighter" loading="lazy">
-            <span class="project-date">Aug 2026</span>
+        <!-- Project 2: Algorithm Fixing -->
+        <article class="project-card reveal" data-slide="1" data-tags="unity">
+          <div class="project-media">
+            <div class="media-bar" aria-label="Algorithm Fixing Media Gallery">
+              <button class="media-btn" data-src="Assets/Algorithm/Algorithm 1.png" aria-current="true" aria-label="Algorithm Screenshot 1">
+                <img src="Assets/Algorithm/Algorithm 1.png" alt="Algorithm Screenshot 1" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Algorithm/Algorithm 2.png" aria-label="Algorithm Screenshot 2">
+                <img src="Assets/Algorithm/Algorithm 2.png" alt="Algorithm Screenshot 2" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Algorithm/Algorithm 3.png" aria-label="Algorithm Screenshot 3">
+                <img src="Assets/Algorithm/Algorithm 3.png" alt="Algorithm Screenshot 3" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Algorithm/Algorithm 4.png" aria-label="Algorithm Screenshot 4">
+                <img src="Assets/Algorithm/Algorithm 4.png" alt="Algorithm Screenshot 4" loading="lazy">
+              </button>
+            </div>
+            <div class="info-bar">
+              <div class="info-stat">
+                <span class="stat-label">Game Studio / Event</span>
+                <span class="stat-value">College Game Project</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Game Genre</span>
+                <span class="stat-value">2D Education Simulation</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Development Time</span>
+                <span class="stat-value">February - June 2025</span>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <div class="project-meta">College Game Project</div>
-            <h3>Flame Fighter</h3>
+            <h3 class="project-name">Algorithm Fixing</h3>
             <p class="project-role">Game Programmer</p>
             <ul class="project-bullets">
-              <li>Programmed 3D targeting mechanics, user interfaces, and player controls in Unity.</li>
-              <li>Integrated custom physical input systems using an ADXL345 accelerometer gyroscope and Arduino Uno.</li>
+              <li>Programmed 2D Education Simulation Mechanics, User Interfaces, and Player Controls.</li>
+              <li>Engineered General Physics & Object Interaction Systems and Isometric Player Movements.</li>
             </ul>
-            <div class="tag-list">
-              <span>Unity Engine</span>
-              <span>C#</span>
-              <span>Arduino Uno</span>
-              <span>ADXL345</span>
+            <div class="skill-list">
+              <span>Unity Engine / C#</span>
+              <span>2D Windows</span>
             </div>
+            <a class="btn primary" href="https://shiftfaul.itch.io/algorithm-fixing" rel="noopener" target="_blank">View on Itch &rarr;</a>
           </div>
         </article>
 
-        <!-- Project 3: Ultimate Pong -->
-        <article class="project-card reveal" data-tags="unity 3d">
-          <div class="project-thumb">
-            <img src="assets/work-pong-01.png" alt="Ultimate Pong" loading="lazy">
-            <span class="project-date">Aug 2026</span>
+        <!-- Project 3: Fiz Catcher -->
+        <article class="project-card reveal" data-slide="2" data-tags="unity network">
+          <div class="project-media">
+            <div class="media-bar" aria-label="Fiz Catcher Media Gallery">
+              <button class="media-btn" data-src="Assets/Fiz Catcher/Fiz Catcher 1.png" aria-current="true" aria-label="Fiz Catcher Screenshot 1">
+                <img src="Assets/Fiz Catcher/Fiz Catcher 1.png" alt="Fiz Catcher Screenshot 1" loading="lazy">
+              </button>
+              <button class="video-btn" data-src="Assets/Fiz Catcher/Fiz Catcher 0.png" aria-label="Fiz Catcher Trailer">
+                <video src="Assets/Fiz Catcher/Fiz Catcher.mp4" muted loop playsinline preload="metadata"></video>
+              </button>
+              <button class="media-btn" data-src="Assets/Fiz Catcher/Fiz Catcher 2.png" aria-label="Fiz Catcher Screenshot 2">
+                <img src="Assets/Fiz Catcher/Fiz Catcher 2.png" alt="Fiz Catcher Screenshot 2" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Fiz Catcher/Fiz Catcher 3.png" aria-label="Fiz Catcher Screenshot 3">
+                <img src="Assets/Fiz Catcher/Fiz Catcher 3.png" alt="Fiz Catcher Screenshot 3" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Fiz Catcher/Fiz Catcher 4.png" aria-label="Fiz Catcher Screenshot 4">
+                <img src="Assets/Fiz Catcher/Fiz Catcher 4.png" alt="Fiz Catcher Screenshot 4" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Fiz Catcher/Fiz Catcher 5.png" aria-label="Fiz Catcher Screenshot 5">
+                <img src="Assets/Fiz Catcher/Fiz Catcher 5.png" alt="Fiz Catcher Screenshot 5" loading="lazy">
+              </button>
+            </div>
+            <div class="info-bar">
+              <div class="info-stat">
+                <span class="stat-label">Game Studio / Event</span>
+                <span class="stat-value">Fiz Studio / Gimersia 2026</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Game Genre</span>
+                <span class="stat-value">2D Reverse Pac-Man</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Development Time</span>
+                <span class="stat-value">November 2026</span>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <div class="project-meta">College Game Project</div>
-            <h3>Ultimate Pong</h3>
-            <p class="project-role">Game Programmer &amp; 2D UI Artist</p>
+            <h3 class="project-name">Fiz Catcher</h3>
+            <p class="project-role">Game Programmer</p>
             <ul class="project-bullets">
-              <li>Programmed fast-paced 2D arcade ping pong mechanics, power-ups, and custom UI layouts.</li>
-              <li>Implemented network architecture for live high scores and online leaderboards, tested via Postman.</li>
+              <li>Programmed 2D Reverse Pac-Man Mechanics, User Interfaces, and Player Controls.</li>
+              <li>Engineered Room Code Network Architecture for Online Multiplayer System.</li>
+              <li>Engineered Multi Input System Controller for Local Multiplayer System.</li>
             </ul>
-            <div class="tag-list">
-              <span>Unity Engine</span>
-              <span>C#</span>
-              <span>Postman</span>
-              <span>2D UI Art</span>
+            <div class="skill-list">
+              <span>Unity Engine / C#</span>
+              <span>2D Windows & WebGL</span>
+              <span>FishNet & Unity Relay</span>
             </div>
+            <a class="btn primary" href="https://fiz-studio.itch.io/fiz-catcher" rel="noopener" target="_blank">View on Itch &rarr;</a>
           </div>
         </article>
 
         <!-- Project 4: 2 Present Th3 Past -->
         <article class="project-card reveal" data-tags="unity 3d">
-          <div class="project-thumb">
-            <img src="assets/work-spacejam-01.png" alt="2 Present Th3 Past" loading="lazy">
-            <span class="project-date">May 2026</span>
+          <div class="project-media">
+            <div class="media-bar" aria-label="2 Present Th3 Past Media Gallery">
+              <button class="media-btn" data-src="Assets/Present Past/Present Past 1.png" aria-current="true" aria-label="2 Present Th3 Past Screenshot 1">
+                <img src="Assets/Present Past/Present Past 1.png" alt="2 Present Th3 Past Screenshot 1" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Present Past/Present Past 2.png" aria-label="2 Present Th3 Past Screenshot 2">
+                <img src="Assets/Present Past/Present Past 2.png" alt="2 Present Th3 Past Screenshot 2" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Present Past/Present Past 3.png" aria-label="2 Present Th3 Past Screenshot 3">
+                <img src="Assets/Present Past/Present Past 3.png" alt="2 Present Th3 Past Screenshot 3" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Present Past/Present Past 4.png" aria-label="2 Present Th3 Past Screenshot 4">
+                <img src="Assets/Present Past/Present Past 4.png" alt="2 Present Th3 Past Screenshot 4" loading="lazy">
+              </button>
+            </div>
+            <div class="info-bar">
+              <div class="info-stat">
+                <span class="stat-label">Game Studio / Event</span>
+                <span class="stat-value">Fiz Studio / SpaceJam 2026</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Game Genre</span>
+                <span class="stat-value">2D & 3D Hybrid Puzzle</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Development Time</span>
+                <span class="stat-value">May 2026</span>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <div class="project-meta">SpaceJam 2026</div>
-            <h3>2 Present Th3 Past</h3>
-            <p class="project-role">Game Programmer</p>
+            <h3 class="project-name">2 Present Th3 Past</h3>
+            <p class="project-role">Project Manager & Game Programmer</p>
             <ul class="project-bullets">
-              <li>Programmed dual 2D &amp; 3D point-of-view puzzle mechanics, interfaces, and player controls.</li>
-              <li>Engineered seamless dimensional transitions between 2D and 3D movement states.</li>
+              <li>Programmed 2D & 3D POV-based Puzzle Mechanics, User Interfaces, and Player Controls.</li>
+              <li>Engineered seamless POV-based Transitions between 2D & 3D Movement & Level States.</li>
+              <li>Managed and coordinated a 4-person team in the execution of a Game Jam.</li>
             </ul>
             <div class="tag-list">
-              <span>Unity Engine</span>
-              <span>C#</span>
-              <span>2D/3D Hybrid</span>
+              <span>Unity Engine / C#</span>
+              <span>Windows & Android</span>
+              <span>2D & 3D Hybrid</span>
             </div>
+            <a class="btn primary" href="https://firuls.itch.io/2-present-th3-past" rel="noopener" target="_blank">View on Itch &rarr;</a>
           </div>
         </article>
 
         <!-- Project 5: Sea Fighter -->
         <article class="project-card reveal" data-tags="unity hardware">
-          <div class="project-thumb">
-            <img src="assets/work-seafighter-01.png" alt="Sea Fighter" loading="lazy">
-            <span class="project-date">Feb 2026</span>
+          <div class="project-media">
+            <div class="media-bar" aria-label="Sea Fighter Media Gallery">
+              <button class="media-btn" data-src="Assets/Sea Fighter/Sea Fighter 1.png" aria-current="true" aria-label="Sea Fighter Screenshot 1">
+                <img src="Assets/Sea Fighter/Sea Fighter 1.png" alt="Sea Fighter Screenshot 1" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Sea Fighter/Sea Fighter 2.png" aria-label="Sea Fighter Screenshot 2">
+                <img src="Assets/Sea Fighter/Sea Fighter 2.png" alt="Sea Fighter Screenshot 2" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Sea Fighter/Sea Fighter 3.png" aria-label="Sea Fighter Screenshot 3">
+                <img src="Assets/Sea Fighter/Sea Fighter 3.png" alt="Sea Fighter Screenshot 3" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Sea Fighter/Sea Fighter 4.png" aria-label="Sea Fighter Screenshot 4">
+                <img src="Assets/Sea Fighter/Sea Fighter 4.png" alt="Sea Fighter Screenshot 4" loading="lazy">
+              </button>
+            </div>
+            <div class="info-bar">
+              <div class="info-stat">
+                <span class="stat-label">Game Scope</span>
+                <span class="stat-value">College Game Project</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Game Genre</span>
+                <span class="stat-value">2D Racing Simulation</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Development Time</span>
+                <span class="stat-value">February - June 2026</span>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <div class="project-meta">College Game Project</div>
-            <h3>Sea Fighter</h3>
-            <p class="project-role">Game Programmer</p>
+            <h3 class="project-name">Sea Fighter</h3>
+            <p class="project-role">Project Manager & Game Programmer</p>
             <ul class="project-bullets">
-              <li>Programmed 2D racing mechanics, user interfaces, and player controls.</li>
-              <li>Built wireless motion controls combining ADXL345 gyroscope sensors, NodeMCU, and Arduino Uno.</li>
+              <li>Programmed 2D Racing Simulation Mechanics and User Interfaces.</li>
+              <li>Engineered ADXL345 Accelerometer Sensors, NodeMCU ESP32 Board, and Arduino Uno Board for Wireless Motion Controls and translated into Core Player Controls.</li>
             </ul>
             <div class="tag-list">
-              <span>Unity Engine</span>
-              <span>C#</span>
-              <span>NodeMCU</span>
-              <span>ADXL345</span>
+              <span>Unity Engine / C#</span>
+              <span>2D Windows & Android</span>
+              <span>ADXL345 Accelerometer</span>
+              <span>Arduino Uno</span>
+              <span>NodeMCU ESP32</span>
             </div>
+            <a class="btn primary" href="https://fiz-studio.itch.io/sea-fighter" rel="noopener" target="_blank">View on Itch &rarr;</a>
           </div>
         </article>
 
         <!-- Project 6: Carrot Rain -->
         <article class="project-card reveal" data-tags="unity 3d">
-          <div class="project-thumb">
-            <img src="assets/work-carrotrain-01.png" alt="Carrot Rain" loading="lazy">
-            <span class="project-date">Feb 2026</span>
+          <div class="project-media">
+            <div class="media-bar" aria-label="Carrot Rain Media Gallery">
+              <button class="media-btn" data-src="Assets/Carrot Rain/Carrot Rain 1.png" aria-current="true" aria-label="Carrot Rain Screenshot 1">
+                <img src="Assets/Carrot Rain/Carrot Rain 1.png" alt="Carrot Rain Screenshot 1" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Carrot Rain/Carrot Rain 2.png" aria-label="Carrot Rain Screenshot 2">
+                <img src="Assets/Carrot Rain/Carrot Rain 2.png" alt="Carrot Rain Screenshot 2" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Carrot Rain/Carrot Rain 3.png" aria-label="Carrot Rain Screenshot 3">
+                <img src="Assets/Carrot Rain/Carrot Rain 3.png" alt="Carrot Rain Screenshot 3" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Carrot Rain/Carrot Rain 4.png" aria-label="Carrot Rain Screenshot 4">
+                <img src="Assets/Carrot Rain/Carrot Rain 4.png" alt="Carrot Rain Screenshot 4" loading="lazy">
+              </button>
+            </div>
+            <div class="info-bar">
+              <div class="info-stat">
+                <span class="stat-label">Game Scope</span>
+                <span class="stat-value">College Game Project</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Game Genre</span>
+                <span class="stat-value">3D Cooking Simulation</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Development Time</span>
+                <span class="stat-value">February - June 2026</span>
+              </div>
+            </div>
           </div>
           <div class="project-body">
-            <div class="project-meta">College Game Project</div>
-            <h3>Carrot Rain</h3>
-            <p class="project-role">Game Programmer &amp; 3D Artist</p>
+            <h3 class="project-name">Carrot Rain</h3>
+            <p class="project-role">Game Programmer & 3D BG & UI Artist</p>
             <ul class="project-bullets">
-              <li>Programmed 3D catching and cooking gameplay loops in Unity.</li>
-              <li>Modeled and textured 3D environment props and designed user interface assets in Blender.</li>
+              <li>Programmed 3D Cooking Simulation Mechanics and Player Controls.</li>
+              <li>Modeled and Designed 3D Background and User Interface Assets in Blender.</li>
             </ul>
             <div class="tag-list">
-              <span>Unity Engine</span>
-              <span>C#</span>
+              <span>Unity Engine / C#</span>
+              <span>3D Windows</span>
               <span>Blender</span>
+            </div>
+            <a class="btn primary" href="https://ginzax.itch.io/carrot-rain" rel="noopener" target="_blank">View on Itch &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 7: Ultimate Pong -->
+        <article class="project-card reveal" data-tags="unity 3d">
+          <div class="project-media">
+            <div class="media-bar" aria-label="Ultimate Pong Media Gallery">
+              <button class="media-btn" data-src="Assets/Ultimate Pong/Ultimate Pong 1.png" aria-current="true" aria-label="Ultimate Pong Screenshot 1">
+                <img src="Assets/Ultimate Pong/Ultimate Pong 1.png" alt="Ultimate Pong Screenshot 1" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Ultimate Pong/Ultimate Pong 2.png" aria-label="Ultimate Pong Screenshot 2">
+                <img src="Assets/Ultimate Pong/Ultimate Pong 2.png" alt="Ultimate Pong Screenshot 2" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Ultimate Pong/Ultimate Pong 3.png" aria-label="Ultimate Pong Screenshot 3">
+                <img src="Assets/Ultimate Pong/Ultimate Pong 3.png" alt="Ultimate Pong Screenshot 3" loading="lazy">
+              </button>
+              <button class="media-btn" data-src="Assets/Ultimate Pong/Ultimate Pong 4.png" aria-label="Ultimate Pong Screenshot 4">
+                <img src="Assets/Ultimate Pong/Ultimate Pong 4.png" alt="Ultimate Pong Screenshot 4" loading="lazy">
+              </button>
+            </div>
+            <div class="info-bar">
+              <div class="info-stat">
+                <span class="stat-label">Game Scope</span>
+                <span class="stat-value">College Game Project</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Game Genre</span>
+                <span class="stat-value">2D Arcade Ping Pong</span>
+              </div>
+              <div class="info-stat">
+                <span class="stat-label">Development Time</span>
+                <span class="stat-value">August - December 2026</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">Ultimate Pong</h3>
+            <p class="project-role">Game Programmer & 2D UI Artist</p>
+            <ul class="project-bullets">
+              <li>Programmed 2D Arcade Ping Pong Mechanics and Player Controls.</li>
+              <li>Engineered Network Architecture for Live High Score Leaderboards.</li>
+              <li>Concepted and Designed 2D User Interface Assets in Unity Engine.</li>
+            </ul>
+            <div class="skill-list">
+              <span>Unity Engine / C#</span>
+              <span>2D Windows</span>
+              <span>Unity Netcode for Game Object</span>
             </div>
           </div>
         </article>
@@ -222,13 +538,12 @@
     <!-- Organizational Experiences -->
     <section id="experience" class="section container">
       <div class="section-header reveal">
-        <span class="section-index">02</span>
         <h2>Organizational Experiences</h2>
       </div>
 
       <div class="timeline">
         <div class="timeline-item reveal">
-          <div class="timeline-period">2024 – 2028</div>
+          <div class="timeline-period">2024 - 2028</div>
           <div class="timeline-content">
             <h3>Youth Commission Multimedia Division Organizer</h3>
             <p class="timeline-org">Gereja Kristen Indonesia (GKI) Manyar Surabaya • Church Organization</p>
@@ -241,9 +556,9 @@
         </div>
 
         <div class="timeline-item reveal">
-          <div class="timeline-period">2024 – 2026</div>
+          <div class="timeline-period">2024 - 2026</div>
           <div class="timeline-content">
-            <h3>Design &amp; Creative Division Coordinator (2025–2026) &amp; Member (2024–2025)</h3>
+            <h3>Design &amp; Creative Division Coordinator (2025-2026) &amp; Member (2024-2025)</h3>
             <p class="timeline-org">Unit Kerohanian Kristen Katolik (UK3) PENS • Campus Organization</p>
             <ul>
               <li>Designed posters and managed presentation operations for weekly campus fellowships.</li>
@@ -266,70 +581,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Technical & Creative Skills -->
-    <section id="skills" class="section container">
-      <div class="section-header reveal">
-        <span class="section-index">03</span>
-        <h2>Technical &amp; Creative Skills</h2>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-card reveal">
-          <h3>Game Development</h3>
-          <div class="tag-list">
-            <span>Unity Engine</span>
-            <span>C#</span>
-            <span>C++</span>
-            <span>SQL</span>
-            <span>GitHub</span>
-            <span>Arduino / NodeMCU</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h3>Graphic Design</h3>
-          <div class="tag-list">
-            <span>Adobe Photoshop</span>
-            <span>Adobe Illustrator</span>
-            <span>Affinity</span>
-            <span>Canva</span>
-            <span>Blender</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h3>Video &amp; Live Presentation</h3>
-          <div class="tag-list">
-            <span>Adobe Premiere Pro</span>
-            <span>DaVinci Resolve</span>
-            <span>ProPresenter</span>
-            <span>FreeShow</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education" class="section container">
-      <div class="section-header reveal">
-        <span class="section-index">04</span>
-        <h2>Education</h2>
-      </div>
-
-      <div class="edu-grid">
-        <div class="edu-card reveal">
-          <span class="edu-year">Expected 2028</span>
-          <h3>Politeknik Elektronika Negeri Surabaya (PENS)</h3>
-          <p>D4 / S.Tr. Game Technology</p>
-        </div>
-        <div class="edu-card reveal">
-          <span class="edu-year">Graduated 2024</span>
-          <h3>SMA Katolik St. Hendrikus</h3>
-          <p>Mathematics &amp; Natural Sciences</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer / Contact -->
@@ -338,7 +589,7 @@
       <div class="footer-top">
         <div>
           <p class="eyebrow">Get in Touch</p>
-          <h2>Let’s build games or visual experiences together.</h2>
+          <h2>Let's build games or visual experiences together.</h2>
         </div>
         <a href="mailto:hpaentser.50@gmail.com" class="btn btn-primary">hpaentser.50@gmail.com</a>
       </div>
@@ -346,7 +597,7 @@
       <div class="footer-bottom">
         <p>© <span id="year"></span> Hans Peter Widiadi • Surabaya, Indonesia</p>
         <div class="footer-links">
-          <a href="College%20CV%202.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="docs/Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
           <a href="tel:+6285655420310">+62 856-5542-0310</a>
           <a href="https://linkedin.com/in/hans-peter-widiadi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/Sologice" target="_blank" rel="noopener noreferrer">GitHub</a>
