@@ -306,9 +306,6 @@ article[id] {
   display: flex;
 }
 
-/* ==========================================================================
-   Sections & Headings
-   ========================================================================== */
 @media (min-width: 720px) {
   .about-grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -328,6 +325,9 @@ article[id] {
   }
 }
 
+/* ============================================================
+   SECTIONS & HEADINGS
+   ============================================================ */
 .section {
   padding: 4.5rem 0;
   border-top: 1px solid var(--border);
