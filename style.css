@@ -172,7 +172,12 @@ article[id] {
   padding: 1rem;
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  justify-content: space-between;
+  pointer-events: auto;
+  border-radius: var(--radius-full);
+  background: var(--bg-over);
+  box-shadow: 0 0 1rem var(--overlay-hard);
+  backdrop-filter: blur(0.5rem);
 }
 
 .nav-name {
