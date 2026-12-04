@@ -17,18 +17,15 @@
   --bg-over: rgba(34, 17, 0, 0.75);
   --bg-gradient: linear-gradient(#036, #630);
 
-  --border-base: #123;
-  --border-hover: #456;
+  --border-base: #210;
+  --border-hover: #345;
 
-  --color-head-base: #bcd;
-  --color-text-base: #89a;
-  --color-foot-base: #234;
-  --color-head-blue: #9cf;
+  --color-text-base: #bcd;
+  --color-list-base: #234;
   --color-text-blue: #39f;
-  --color-foot-blue: #06c;
-  --color-head-red: #fc9;
+  --color-list-blue: #06c;
   --color-text-red: #f93;
-  --color-foot-red: #c60;
+  --color-list-red: #c60;
 
   --overlay-soft: rgba(51, 153, 255, 0.2);
   --overlay-hard: rgba(0, 51, 102, 1);
@@ -46,9 +43,23 @@
   --radius-sm: 0.5rem;
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
-  --radius-full: 10rem;
+  --radius-full: 80rem;
   --container-max: 80rem;
   --container-pad: clamp(0.5rem, 1.5vw, 1rem);
+
+  --clamp-0-25rem: clamp(0.125rem, 0.375vw, 0.25rem);
+  --clamp-0-75rem: clamp(0.375rem, 1.125vw, 0.75rem);
+  --clamp-1-25rem: clamp(0.625rem, 1.875vw, 1.25rem);
+  --clamp-0-5rem: clamp(0.25rem, 0.75vw, 0.5rem);
+  --clamp-1-5rem: clamp(0.75rem, 2.25vw, 1.5rem);
+  --clamp-2-5rem: clamp(1.25rem, 3.75vw, 2.5rem);
+  --clamp-1rem: clamp(0.5rem, 1.5vw, 1rem);
+  --clamp-3rem: clamp(1.5rem, 4.5vw, 3rem);
+  --clamp-5rem: clamp(2.5rem, 7.5vw, 5rem);
+  --clamp-2rem: clamp(1rem, 3vw, 2rem);
+  --clamp-4rem: clamp(2rem, 6vw, 4rem);
+  --clamp-6rem: clamp(3rem, 9vw, 6rem);
+
   --transition: 0.25s ease-in-out;
 }
 
@@ -71,7 +82,7 @@ body {
   font-family: var(--font-serif);
   line-height: 1.6;
   background: var(--bg-gradient);
-  color: var(--color-head-base);
+  color: var(--color-text-base);
   overflow-x: clip;
 }
 
@@ -94,17 +105,18 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-text-red);
+  outline: var(--clamp-0-25rem) solid var(--color-text-base);
   outline-offset: 0px;
+  border-radius: var(--radius-full);
 }
 
 .skip-link {
   position: fixed;
-  top: -100%;
-  left: 1rem;
   z-index: 2000;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
+  top: -100%;
+  left: var(--clamp-1rem);
+  padding: var(--clamp-0-5rem) var(--clamp-1rem);
+  font-size: var(--clamp-1rem);
   font-weight: bold;
   text-decoration: none;
   border-radius: var(--radius-full);
@@ -112,7 +124,7 @@ button {
 }
 
 .skip-link:focus {
-  top: 1rem;
+  top: var(--clamp-1rem);
 }
 
 .sr-only {
@@ -131,8 +143,8 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
+  padding: var(--clamp-0-5rem) var(--clamp-1rem);
+  font-size: var(--clamp-1rem);
   font-weight: bold;
   border-radius: var(--radius-full);
   box-shadow: var(--bd-hard);
@@ -158,11 +170,11 @@ article[id] {
   position: fixed;
   display: flex;
   justify-content: center;
+  z-index: 1000;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
-  padding: clamp(0.5rem, 1.5vw, 1rem);
+  padding: var(--clamp-1rem);
   color: var(--color-text-red);
   pointer-events: none;
 }
@@ -172,23 +184,23 @@ article[id] {
   align-items: center;
   justify-content: space-between;
   width: min(100%, var(--container-max));
-  padding: clamp(0.5rem, 1.5vw, 1rem);
+  padding: var(--clamp-1rem);
   border-radius: var(--radius-full);
   background: var(--bg-over);
   box-shadow: var(--bd-hard);
-  backdrop-filter: blur(0.5rem);
+  backdrop-filter: blur(var(--clamp-0-5rem));
   pointer-events: auto;
 }
 
 .nav-name {
-  padding: 0rem clamp(0.5rem, 1.5vw, 1rem);
-  font-size: clamp(0.75rem, 4.5vw, 1.5rem);
+  padding: 0rem var(--clamp-1rem);
+  font-size: var(--clamp-1-5rem);
   font-weight: bold;
   transition: color var(--transition);
 }
 
 .nav-name:hover {
-  color: var(--color-head-blue);
+  color: var(--color-text-blue);
 }
 
 .nav-links {
@@ -196,7 +208,7 @@ article[id] {
   display: flex;
   margin: 0;
   padding: 0;
-  gap: clamp(0rem, calc(3vw - 1rem), 1rem);
+  gap: calc(var(--clamp-2rem) - 2rem);
   list-style: none;
 }
 
@@ -211,13 +223,13 @@ article[id] {
 .nav-link {
   position: relative;
   display: block;
-  padding: clamp(0.25rem, 0.75vw, 0.5rem) clamp(0.5rem, 1.5vw, 1rem);
-  font-size: clamp(0.5rem, 3vw, 1rem);
+  padding: var(--clamp-0-5rem) var(--clamp-1rem);
+  font-size: var(--clamp-1rem);
   transition: color var(--transition);
 }
 
 .nav-link:hover {
-  color: var(--color-head-blue);
+  color: var(--color-text-blue);
 }
 
 /* ============================================================
@@ -226,39 +238,41 @@ article[id] {
 .about-grid {
   display: grid;
   align-items: center;
-  padding-top: clamp(3rem, 9vw, 6rem);
-  padding-bottom: clamp(1rem, 3vw, 2rem);
-  gap: clamp(1rem, 3vw, 2rem);
+  padding-top: var(--clamp-6rem);
+  padding-bottom: var(--clamp-2rem);
+  gap: var(--clamp-2rem);
 }
 
 .about-content {
-  margin: 1rem 0rem;
+  margin: var(--clamp-1rem) 0rem;
   text-align: center;
 }
 
 .about-head {
   margin: 0rem;
-  font-size: clamp(2rem, 6vw, 4rem);
+  font-size: var(--clamp-4rem);
 }
 
 .about-text {
-  margin: 0rem 0rem clamp(1rem, 3vw, 2rem);
-  font-size: clamp(0.625rem, 1.875vw, 1.25rem);
+  margin: 0rem 0rem var(--clamp-2rem);
+  font-size: var(--clamp-1-25rem);
 }
 
 .about-actions {
   display: flex;
   justify-content: center;
-  gap: clamp(0.5rem, 1.5vw, 1rem);
+  gap: var(--clamp-1rem);
 }
 
 .about-btn {
-  padding: clamp(0.375rem, 1.125vw, 0.75rem) clamp(0.75rem, 2.25vw, 1.5rem);
+  padding: var(--clamp-0-75rem) var(--clamp-1-5rem);
   background: var(--bg-text);
+  color: var(--color-list-base);
 }
 
 .about-btn:hover {
   background: var(--bg-list);
+  color: var(--color-text-base);
 }
 
 .about-media {
@@ -269,10 +283,10 @@ article[id] {
 
 .portrait-frame {
   aspect-ratio: 1 / 1;
-  width: 20rem;
-  padding: 1.25rem;
+  width: clamp(10rem, 30vw, 20rem);
+  padding: var(--clamp-1-25rem);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, var(--color-foot-red), var(--bg-list));
+  background: radial-gradient(circle at 50% 50%, var(--color-list-red), var(--bg-list));
   box-shadow: var(--bd-soft);
 }
 
@@ -280,7 +294,7 @@ article[id] {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, var(--color-foot-red), var(--bg-list));
+  background: radial-gradient(circle at 50% 50%, var(--color-list-red), var(--bg-list));
   box-shadow: var(--bd-soft);
   overflow: hidden;
 }
@@ -298,9 +312,9 @@ article[id] {
   justify-content: center;
   width: 100%;
   height: 100%;
-  font-size: 2.5rem;
+  font-size: var(--clamp-4rem);
   font-weight: bold;
-  color: var(--color-foot-base);
+  color: var(--color-list-base);
 }
 
 .portrait-circle.placeholder-fallback .portrait-placeholder {
@@ -327,11 +341,11 @@ article[id] {
 }
 
 /* ============================================================
-   SECTIONS & HEADINGS
+   HEADINGS & SECTIONS
    ============================================================ */
 .section {
-  padding: 4.5rem 0;
-  border-top: 1px solid var(--border-base);
+  padding: clamp(1rem, 3vw, 2rem) 0;
+  border-top: 4px solid var(--border-base);
 }
 
 .section-header {
@@ -342,12 +356,6 @@ article[id] {
   margin-bottom: 2.5rem;
 }
 
-.section-index {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--color-text-red);
-}
-
 .section-header h2 {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 700;
@@ -355,7 +363,82 @@ article[id] {
   margin-right: auto;
 }
 
-/* Filter Buttons */
+/* ============================================================
+   SKILLS & EDUCATION Grids
+   ============================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card,
+.edu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.skill-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.edu-year {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-red);
+  margin-bottom: 0.4rem;
+}
+
+.edu-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.edu-card p {
+  color: var(--color-list-base);
+  font-size: 0.95rem;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.skill-list span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: var(--bg-text);
+  border: 1px solid var(--border-base);
+  color: var(--color-list-base);
+}
+
+.skill-list li {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: var(--bg-text);
+  border: 1px solid var(--border-base);
+  color: var(--color-list-base);
+}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -364,7 +447,7 @@ article[id] {
 
 .filter-btn {
   background: var(--bg-card);
-  color: var(--color-foot-base);
+  color: var(--color-list-base);
   border: 1px solid var(--border-base);
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
@@ -386,9 +469,6 @@ article[id] {
   border-color: var(--color-text-red);
 }
 
-/* ============================================================
-   Projects Grid
-   ============================================================ */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -470,35 +550,18 @@ article[id] {
 
 .project-role {
   font-size: 0.9rem;
-  color: var(--color-foot-base);
+  color: var(--color-list-base);
   margin-bottom: 1rem;
 }
 
 .project-bullets {
   padding-left: 1.15rem;
-  color: var(--color-foot-base);
+  color: var(--color-list-base);
   font-size: 0.92rem;
   margin-bottom: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: auto;
-}
-
-.tag-list span {
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-  background: var(--bg-text);
-  border: 1px solid var(--border-base);
-  color: var(--color-foot-base);
 }
 
 /* ============================================================
@@ -533,63 +596,17 @@ article[id] {
 
 .timeline-org {
   font-size: 0.9rem;
-  color: var(--color-foot-base);
+  color: var(--color-list-base);
   margin-bottom: 0.85rem;
 }
 
 .timeline-content ul {
   padding-left: 1.15rem;
-  color: var(--color-foot-base);
+  color: var(--color-list-base);
   font-size: 0.94rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-}
-
-/* ============================================================
-   Skills & Education Grids
-   ============================================================ */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.skill-card,
-.edu-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-base);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-}
-
-.skill-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
-}
-
-.edu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.edu-year {
-  display: inline-block;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--color-text-red);
-  margin-bottom: 0.4rem;
-}
-
-.edu-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.25rem;
-}
-
-.edu-card p {
-  color: var(--color-foot-base);
-  font-size: 0.95rem;
 }
 
 /* ============================================================
@@ -625,7 +642,7 @@ article[id] {
   gap: 1rem;
   padding-top: 1.75rem;
   font-size: 0.9rem;
-  color: var(--color-foot-base);
+  color: var(--color-list-base);
 }
 
 .footer-links {
@@ -683,7 +700,7 @@ article[id] {
 
 .lightbox p {
   margin-top: 1rem;
-  color: var(--color-foot-base);
+  color: var(--color-list-base);
   font-size: 0.95rem;
 }
 
