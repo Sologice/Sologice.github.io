@@ -385,30 +385,6 @@ article[id] {
   margin-bottom: 1rem;
 }
 
-.edu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.edu-year {
-  display: inline-block;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--color-text-red);
-  margin-bottom: 0.4rem;
-}
-
-.edu-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.25rem;
-}
-
-.edu-card p {
-  color: var(--color-list-base);
-  font-size: 0.95rem;
-}
-
 .skill-list {
   display: flex;
   flex-wrap: wrap;
@@ -434,6 +410,30 @@ article[id] {
   background: var(--bg-text);
   border: 1px solid var(--border-base);
   color: var(--color-list-base);
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.edu-year {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-red);
+  margin-bottom: 0.4rem;
+}
+
+.edu-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.edu-card p {
+  color: var(--color-list-base);
+  font-size: 0.95rem;
 }
 
 /* ============================================================
