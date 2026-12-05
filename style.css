@@ -12,7 +12,7 @@
 :root {
   --bg-main: #036;
   --bg-card: #06c;
-  --bg-text: #c60;
+  --bg-text: #f93;
   --bg-list: #630;
   --bg-over: rgba(34, 17, 0, 0.75);
   --bg-gradient: linear-gradient(#036, #630);
@@ -45,20 +45,24 @@
   --radius-lg: 1.5rem;
   --radius-full: 80rem;
   --container-max: 80rem;
-  --container-pad: clamp(0.5rem, 1.5vw, 1rem);
+  --container-pad: clamp(1rem, 3vw, 2rem);
 
   --clamp-0-25rem: clamp(0.125rem, 0.375vw, 0.25rem);
   --clamp-0-75rem: clamp(0.375rem, 1.125vw, 0.75rem);
   --clamp-1-25rem: clamp(0.625rem, 1.875vw, 1.25rem);
+  --clamp-1-75rem: clamp(0.875rem, 2.625vw, 1.75rem);
   --clamp-0-5rem: clamp(0.25rem, 0.75vw, 0.5rem);
   --clamp-1-5rem: clamp(0.75rem, 2.25vw, 1.5rem);
   --clamp-2-5rem: clamp(1.25rem, 3.75vw, 2.5rem);
+  --clamp-3-5rem: clamp(1.75rem, 5.25vw, 3.5rem);
   --clamp-1rem: clamp(0.5rem, 1.5vw, 1rem);
   --clamp-3rem: clamp(1.5rem, 4.5vw, 3rem);
   --clamp-5rem: clamp(2.5rem, 7.5vw, 5rem);
+  --clamp-7rem: clamp(3.5rem, 10.5vw, 7rem);
   --clamp-2rem: clamp(1rem, 3vw, 2rem);
   --clamp-4rem: clamp(2rem, 6vw, 4rem);
   --clamp-6rem: clamp(3rem, 9vw, 6rem);
+  --clamp-8rem: clamp(4rem, 12vw, 8rem);
 
   --transition: 0.25s ease-in-out;
 }
@@ -147,20 +151,33 @@ button {
   font-size: var(--clamp-1rem);
   font-weight: bold;
   border-radius: var(--radius-full);
-  box-shadow: var(--bd-hard);
+  box-shadow: var(--bd-soft);
   transition: all var(--transition);
   cursor: pointer;
 }
 
 .container {
   margin-inline: auto;
-  padding-inline: var(--container-pad);
-  width: min(100%, calc(var(--container-max) - var(--container-pad) * 2));
+  padding: var(--clamp-2rem);
+  width: min(100%, var(--container-max));
+}
+
+.section {
+  margin-block: var(--clamp-2rem);
+  padding-block: 0;
+  border-top: var(--clamp-0-25rem) solid var(--border-base);
+}
+
+.section-header {
+  margin-block: var(--clamp-2rem);
+  padding-block: 0;
+  font-size: var(--clamp-2-5rem);
+  font-weight: bold;
 }
 
 section[id],
 article[id] {
-  scroll-margin-top: clamp(3rem, 9vw, 6rem);
+  scroll-margin-top: var(--clamp-6rem);
 }
 
 /* ============================================================
@@ -170,7 +187,7 @@ article[id] {
   position: fixed;
   display: flex;
   justify-content: center;
-  z-index: 1000;
+  z-index: 10;
   top: 0;
   left: 0;
   right: 0;
@@ -192,23 +209,12 @@ article[id] {
   pointer-events: auto;
 }
 
-.nav-name {
-  padding: 0rem var(--clamp-1rem);
-  font-size: var(--clamp-1-5rem);
-  font-weight: bold;
-  transition: color var(--transition);
-}
-
-.nav-name:hover {
-  color: var(--color-text-blue);
-}
-
 .nav-links {
   position: relative;
   display: flex;
   margin: 0;
   padding: 0;
-  gap: calc(var(--clamp-2rem) - 2rem);
+  gap: var(--clamp-1rem);
   list-style: none;
 }
 
@@ -223,12 +229,22 @@ article[id] {
 .nav-link {
   position: relative;
   display: block;
-  padding: var(--clamp-0-5rem) var(--clamp-1rem);
+  padding-block: var(--clamp-0-5rem);
+  padding-inline: var(--clamp-1rem);
   font-size: var(--clamp-1rem);
+  font-weight: bold;
   transition: color var(--transition);
 }
 
-.nav-link:hover {
+.nav-name {
+  padding-inline: var(--clamp-1rem);
+  font-size: var(--clamp-1-5rem);
+  font-weight: bold;
+  transition: color var(--transition);
+}
+
+.nav-link:hover,
+.nav-name:hover {
   color: var(--color-text-blue);
 }
 
@@ -238,23 +254,23 @@ article[id] {
 .about-grid {
   display: grid;
   align-items: center;
-  padding-top: var(--clamp-6rem);
-  padding-bottom: var(--clamp-2rem);
-  gap: var(--clamp-2rem);
+  margin-top: var(--clamp-6rem);
+  margin-bottom: var(--clamp-2rem);
+  gap: var(--clamp-4rem);
 }
 
 .about-content {
-  margin: var(--clamp-1rem) 0rem;
+  /* border: 1px solid var(--bg-list); */
   text-align: center;
 }
 
 .about-head {
-  margin: 0rem;
+  margin: 0;
   font-size: var(--clamp-4rem);
 }
 
 .about-text {
-  margin: 0rem 0rem var(--clamp-2rem);
+  margin: 0 0 var(--clamp-2rem);
   font-size: var(--clamp-1-25rem);
 }
 
@@ -284,7 +300,7 @@ article[id] {
 .portrait-frame {
   aspect-ratio: 1 / 1;
   width: clamp(10rem, 30vw, 20rem);
-  padding: var(--clamp-1-25rem);
+  padding: var(--clamp-1rem);
   border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, var(--color-list-red), var(--bg-list));
   box-shadow: var(--bd-soft);
@@ -323,7 +339,7 @@ article[id] {
 
 @media (min-width: 720px) {
   .about-grid {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .about-content {
@@ -341,74 +357,44 @@ article[id] {
 }
 
 /* ============================================================
-   HEADINGS & SECTIONS
+   SKILLS & EDUCATION
    ============================================================ */
-.section {
-  padding: clamp(1rem, 3vw, 2rem) 0;
-  border-top: 4px solid var(--border-base);
-}
-
-.section-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
-
-.section-header h2 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-right: auto;
-}
-
-/* ============================================================
-   SKILLS & EDUCATION Grids
-   ============================================================ */
-.skills-grid {
+.skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+  align-items: start;
+  margin-block: var(--clamp-2rem);
+  padding-block: 0;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--clamp-2rem);
 }
 
 .skill-card,
 .edu-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-base);
   border-radius: var(--radius-md);
-  padding: 1.5rem;
+  padding: var(--clamp-1-5rem);
 }
 
 .skill-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
+  margin: 0 0 var(--clamp-1-5rem);
+  padding: 0;
 }
 
 .skill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: auto;
-}
-
-.skill-list span {
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-  background: var(--bg-text);
-  border: 1px solid var(--border-base);
-  color: var(--color-list-base);
+  margin: 0;
+  padding: 0;
+  gap: var(--clamp-0-5rem);
+  list-style: none;
 }
 
 .skill-list li {
   font-size: 0.78rem;
   font-weight: 500;
-  padding: 0.25rem 0.65rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 6px;
   background: var(--bg-text);
-  border: 1px solid var(--border-base);
   color: var(--color-list-base);
 }
 
