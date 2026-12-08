@@ -84,7 +84,7 @@ body {
   margin: 1rem;
   font-size: 1rem;
   font-family: var(--font-serif);
-  line-height: 1.6;
+  line-height: 1;
   background: var(--bg-gradient);
   color: var(--color-text-base);
   overflow-x: clip;
@@ -98,14 +98,22 @@ img {
   height: auto;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-button {
-  font: inherit;
-  color: inherit;
+h1,
+h2,
+h3,
+p,
+span {
+  border: 1px solid var(--border-base);
 }
 
 :focus-visible {
@@ -364,19 +372,19 @@ article[id] {
   align-items: start;
   margin-block: var(--clamp-2rem);
   padding-block: 0;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: 6fr 2.5fr 2fr 1.5fr;
   gap: var(--clamp-2rem);
 }
 
-.skill-card,
-.edu-card {
+.skill-card {
   background: var(--bg-card);
   border-radius: var(--radius-md);
   padding: var(--clamp-1-5rem);
+  padding-top: var(--clamp-1rem);
 }
 
 .skill-card h3 {
-  margin: 0 0 var(--clamp-1-5rem);
+  margin: 0 0 var(--clamp-1rem);
   padding: 0;
 }
 
@@ -390,36 +398,12 @@ article[id] {
 }
 
 .skill-list li {
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: var(--clamp-0-75rem);
+  font-weight: medium;
   padding: 0.25rem 0.5rem;
   border-radius: 6px;
   background: var(--bg-text);
   color: var(--color-list-base);
-}
-
-.edu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.edu-year {
-  display: inline-block;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--color-text-red);
-  margin-bottom: 0.4rem;
-}
-
-.edu-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.25rem;
-}
-
-.edu-card p {
-  color: var(--color-list-base);
-  font-size: 0.95rem;
 }
 
 /* ============================================================
